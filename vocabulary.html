@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vocabulary Master</title>
+
+<style>
+
+body{
+
+margin:0;
+padding:0;
+
+font-family:Arial;
+
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.container{
+
+background:white;
+
+width:90%;
+max-width:400px;
+
+padding:20px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+}
+
+.word{
+
+font-size:30px;
+
+font-weight:bold;
+
+margin:20px 0;
+
+color:#0077cc;
+
+}
+
+input{
+
+width:90%;
+
+padding:14px;
+
+font-size:18px;
+
+border-radius:10px;
+
+border:2px solid #ccc;
+
+}
+
+button{
+
+width:95%;
+
+padding:14px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:10px;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+.check{
+
+background:#28a745;
+
+color:white;
+
+}
+
+.skip{
+
+background:#ff9800;
+
+color:white;
+
+}
+
+.result{
+
+margin-top:20px;
+
+font-size:20px;
+
+font-weight:bold;
+
+}
+
+.stats{
+
+margin-top:20px;
+
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Vocabulary Master 📘</h1>
+
+<div class="word" id="word"></div>
+
+<input
+id="answer"
+type="text"
+placeholder="Türkçe anlamını yaz"
+>
+
+<button class="check" id="checkBtn">
+Kontrol Et
+</button>
+
+<button class="skip" id="skipBtn">
+Bilmiyorum
+</button>
+
+<div class="result" id="result"></div>
+
+<div class="stats">
+
+Puan:
+<span id="score">0</span>
+
+<br><br>
+
+Seviye:
+<span id="level">1</span>
+
+</div>
+
+</div>
+
+<script>
+
+var words = [
+
+["Environment","çevre"],
+["Journey","yolculuk"],
+["Dangerous","tehlikeli"],
+["Excited","heyecanlı"],
+["Ancient","antik"],
+["Discover","keşfetmek"],
+["Protect","korumak"],
+["Improve","geliştirmek"],
+["Disappear","kaybolmak"],
+["Successful","başarılı"],
+
+["Go - Went - Gone","gitmek"],
+["Eat - Ate - Eaten","yemek"],
+["See - Saw - Seen","görmek"],
+["Write - Wrote - Written","yazmak"],
+["Take - Took - Taken","almak"],
+["Speak - Spoke - Spoken","konuşmak"],
+["Drive - Drove - Driven","sürmek"],
+["Break - Broke - Broken","kırmak"],
+["Choose - Chose - Chosen","seçmek"],
+["Begin - Began - Begun","başlamak"]
+
+];
+
+var currentWord = "";
+
+var currentAnswer = "";
+
+var score = 0;
+
+var level = 1;
+
+function newWord(){
+
+var randomIndex =
+Math.floor(Math.random() * words.length);
+
+currentWord = words[randomIndex][0];
+
+currentAnswer = words[randomIndex][1];
+
+document.getElementById("word").innerHTML =
+currentWord;
+
+document.getElementById("answer").value = "";
+
+document.getElementById("result").innerHTML = "";
+
+}
+
+function checkAnswer(){
+
+var userAnswer =
+document.getElementById("answer")
+.value
+.toLowerCase()
+.trim();
+
+if(userAnswer == currentAnswer){
+
+document.getElementById("result").innerHTML =
+"✅ Doğru!";
+
+score = score + 10;
+
+if(score % 100 == 0){
+
+level = level + 1;
+
+}
+
+document.getElementById("score").innerHTML =
+score;
+
+document.getElementById("level").innerHTML =
+level;
+
+setTimeout(function(){
+
+newWord();
+
+},1000);
+
+}else{
+
+document.getElementById("result").innerHTML =
+"❌ Yanlış!";
+
+}
+
+}
+
+function showAnswer(){
+
+document.getElementById("result").innerHTML =
+"📘 Cevap: " + currentAnswer;
+
+setTimeout(function(){
+
+newWord();
+
+},2000);
+
+}
+
+document.getElementById("checkBtn")
+.onclick = checkAnswer;
+
+document.getElementById("skipBtn")
+.onclick = showAnswer;
+
+document.getElementById("answer")
+.addEventListener("keydown",function(event){
+
+if(event.key === "Enter"){
+
+checkAnswer();
+
+}
+
+});
+
+window.onload = function(){
+
+newWord();
+
+};
+
+</script>
+
+</body>
+
+</html>
